@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="900" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B1324"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="scanLine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="900" height="240" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="900" height="240" fill="url(#bg)"/>
+    <rect width="900" height="240" fill="url(#grid)" opacity="0.55"/>
+
+    <!-- Ambient glow orbs -->
+    <circle cx="180" cy="60" r="140" fill="#38BDF8" opacity="0.08"/>
+    <circle cx="720" cy="180" r="160" fill="#10B981" opacity="0.09"/>
+
+    <!-- Animated X-Ray scan beam -->
+    <rect x="-120" y="0" width="120" height="240" fill="url(#scanLine)" opacity="0.35">
+      <animate attributeName="x" from="-140" to="960" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+    <line x1="0" y1="0" x2="0" y2="240" stroke="#34D399" stroke-width="2" opacity="0.7">
+      <animate attributeName="x1" from="-20" to="960" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="-20" to="960" dur="4.2s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- Icon badge -->
+    <g transform="translate(88, 66)">
+      <rect x="0" y="0" width="84" height="84" rx="20" fill="#0F172A" stroke="url(#accent)" stroke-width="2"/>
+      <rect x="14" y="18" width="56" height="48" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3">
+        <animate attributeName="stroke-dashoffset" from="0" to="14" dur="1.6s" repeatCount="indefinite"/>
+      </rect>
+      <circle cx="42" cy="42" r="11" fill="#10B981" opacity="0.22">
+        <animate attributeName="r" values="9;14;9" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="42" cy="42" r="5" fill="#34D399"/>
+    </g>
+
+    <!-- Title & Tagline -->
+    <text x="196" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="52" font-weight="800" fill="#F8FAFC" letter-spacing="-1">
+      ui_<tspan fill="url(#accent)">xray</tspan>
+    </text>
+
+    <text x="198" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#94A3B8">
+      Zero-touch runtime UI &amp; backend API provenance inspector for Flutter
+    </text>
+
+    <!-- Pill tags -->
+    <g transform="translate(198, 164)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">
+      <rect x="0" y="0" width="112" height="26" rx="13" fill="#1E293B" stroke="#334155"/>
+      <text x="56" y="17" text-anchor="middle" fill="#38BDF8">HOVER / TAP</text>
+
+      <rect x="122" y="0" width="128" height="26" rx="13" fill="#1E293B" stroke="#334155"/>
+      <text x="186" y="17" text-anchor="middle" fill="#34D399">API KEY PATH</text>
+
+      <rect x="260" y="0" width="116" height="26" rx="13" fill="#1E293B" stroke="#334155"/>
+      <text x="318" y="17" text-anchor="middle" fill="#E2E8F0">SOURCE LINE</text>
+
+      <rect x="386" y="0" width="120" height="26" rx="13" fill="#064E3B" stroke="#10B981"/>
+      <text x="446" y="17" text-anchor="middle" fill="#34D399">0% RELEASE</text>
+    </g>
+  </g>
+
+  <rect x="1" y="1" width="898" height="238" rx="17" stroke="#1E293B" stroke-width="2"/>
+</svg>

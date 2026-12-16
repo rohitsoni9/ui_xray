@@ -1,56 +1,67 @@
 <div align="center">
 
-# ui_xray
+<img src="https://raw.githubusercontent.com/rohitsoni9/ui_xray/main/assets/banner.svg" alt="ui_xray — Zero-touch runtime UI and API provenance inspector for Flutter" width="100%" />
 
-**Zero-touch runtime UI & backend API provenance inspector for Flutter.**
+<br />
+<br />
 
-Hover on Web/Desktop or tap on Mobile to trace any rendered `Text`, `Icon`, `Image`, or widget straight back to its **HTTP endpoint**, **latency**, **JSON key path**, and **Dart source file & line** — without wrapping or modifying a single widget or model.
+[![pub package](https://img.shields.io/pub/v/ui_xray?style=for-the-badge&logo=dart&logoColor=white&color=02569B)](https://pub.dev/packages/ui_xray)
+[![pub points](https://img.shields.io/pub/points/ui_xray?style=for-the-badge&color=10B981)](https://pub.dev/packages/ui_xray/score)
+[![license](https://img.shields.io/badge/license-MIT-38BDF8?style=for-the-badge)](LICENSE)
+[![Flutter](https://img.shields.io/badge/Flutter-%3E%3D3.10.0-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Release Overhead](https://img.shields.io/badge/Release%20Overhead-0%25%20(kDebugMode)-059669?style=for-the-badge)](#release-build-safety)
 
-[![pub package](https://img.shields.io/pub/v/ui_xray.svg)](https://pub.dev/packages/ui_xray)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Flutter](https://img.shields.io/badge/Flutter-%3E%3D3.10.0-02569B?logo=flutter)](https://flutter.dev)
-[![Release Safe](https://img.shields.io/badge/release%20overhead-0%25%20(kDebugMode)-10B981)](#release-build-safety)
+<br />
+
+**Stop grepping view models and Swagger docs just to find where a value on screen came from.**  
+Hover on **Web / Desktop** or tap on **Mobile** to trace any rendered `Text`, `Icon`, `Image`, or widget straight back to its **HTTP endpoint**, **latency**, **JSON key path**, and **Dart source file & line** — with **zero changes** to your existing widgets or models.
+
+<br />
+
+<img src="https://raw.githubusercontent.com/rohitsoni9/ui_xray/main/assets/demo.svg" alt="ui_xray live inspection preview" width="100%" />
 
 </div>
 
 ---
 
-## Why `ui_xray`?
+## ✨ Highlights
 
-In real-world apps, answering *"Where does this number on screen come from?"* usually means grepping through view models, repositories, and Swagger docs. `ui_xray` connects the dots at runtime:
-
-```text
-┌──────────────────────────────────────────────────────────┐
-│ [Text]  lib/screens/customer_screen.dart:142         [✕] │
-├──────────────────────────────────────────────────────────┤
-│ GET  200  84ms                                  14:32:09 │
-│ https://api.acme.dev/v1/customers/42                     │
-│ KEY  data.customer.lifetimeSpend                         │
-│ ▾ Other matches (1)                                      │
-├──────────────────────────────────────────────────────────┤
-│ Value   $1,249.00                                        │
-│ Style   Inter · 16.0px · w600                            │
-│ Color   ■ #FF0F172A                                      │
-├──────────────────────────────────────────────────────────┤
-│ [Copy Key Path] [Copy Endpoint] [Copy cURL] [Copy Source]│
-└──────────────────────────────────────────────────────────┘
-```
-
-## Features
-
-- **Zero-Touch Integration** — Plug in `XrayDioInterceptor` (or `recordRawJsonResponse` for any HTTP client), `XrayNavigatorObserver`, and `XrayOverlay`. No changes to existing widgets, screens, or models.
-- **Backend API Provenance** — Automatically flattens JSON payloads and maps rendered strings and image URLs back to the exact HTTP method, endpoint, status code, response latency (`ms`), timestamp, and JSON key path (e.g. `data.items[0].title`).
-- **Route-Aware & Recency Ranking** — Prioritizes responses fetched on the active route so common values like `"Active"` or `"0"` resolve to the right endpoint.
-- **Alternate Matches** — Expand **Other matches (N)** right inside the card when a value appears across multiple API responses.
-- **~Partial Match Fallback** — Normalized and substring matching for formatted currencies (`$1,249.00` ↔ `1249.00`), dates, and phone numbers.
-- **UI & Source Metadata** — Shows widget type, Dart source file & line number, `TextStyle` (font family, size, weight, color swatch), `IconData` (`codePoint` & `fontFamily`), and `Image` source.
-- **One-Click Developer Actions** — Copy JSON key path, full endpoint URL, `cURL` command, `file:line` source location, or raw value directly to the clipboard.
-- **Keyboard Shortcuts (Web & Desktop)** — Press `Alt + X` to toggle X-Ray mode and `Escape` to unpin or exit.
-- **Auto-Disabled in Release** — Short-circuits via `kDebugMode` so release builds compile to a passthrough with zero overhead.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔌 Zero-Touch Integration</h3>
+      Plug in <code>XrayDioInterceptor</code> (or <code>recordRawJsonResponse</code> for any HTTP client), <code>XrayNavigatorObserver</code>, and <code>XrayOverlay</code>. Never wrap or modify your widgets or models.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛰️ Live API Provenance</h3>
+      Automatically flattens JSON responses and maps UI strings &amp; image URLs back to the exact <b>HTTP method</b>, <b>URL</b>, <b>status code</b>, <b>latency (ms)</b>, and <b>JSON key path</b>.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧭 Route-Aware &amp; Multi-Match</h3>
+      Prioritizes endpoints fetched on the active route so common values like <code>"Active"</code> resolve accurately, with an expandable <b>Other matches (N)</b> list.
+    </td>
+    <td width="50%" valign="top">
+      <h3>⚡ One-Click Dev Actions</h3>
+      Copy the <b>JSON Key Path</b>, <b>Endpoint URL</b>, ready-to-run <b>cURL</b> command, <b>file:line</b> source location, or raw value in a single click.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🎨 UI &amp; Source Metadata</h3>
+      Inspect widget type, dimensions, Dart <code>file:line</code>, <code>TextStyle</code> + color swatch, <code>IconData</code> codePoint, and <code>Image</code> source.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛡️ 0% Release Overhead</h3>
+      All hit-testing, listeners, and JSON indexing short-circuit via <code>kDebugMode</code>. Release &amp; profile builds compile to a clean passthrough.
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Installation
+## 📦 Installation
 
 ```yaml
 dependencies:
@@ -60,18 +71,19 @@ dependencies:
 
 ---
 
-## Quick Setup
+## 🚀 Quick Setup (60 Seconds)
 
 ### 1. Index API Responses
 
-**With Dio (recommended):**
+**With Dio:**
 
 ```dart
 final dio = Dio(BaseOptions(baseUrl: 'https://api.example.com'));
 dio.interceptors.add(XrayDioInterceptor());
 ```
 
-**With `package:http`, `HttpClient`, or GraphQL:**
+<details>
+<summary><b>Using <code>package:http</code>, <code>HttpClient</code>, or GraphQL?</b> (1-line helper)</summary>
 
 ```dart
 final stopwatch = Stopwatch()..start();
@@ -86,6 +98,8 @@ ProvenanceRegistry.instance.recordRawJsonResponse(
   body: response.body,
 );
 ```
+
+</details>
 
 ### 2. Wrap Your App with `XrayOverlay` & `XrayNavigatorObserver`
 
@@ -103,20 +117,20 @@ MaterialApp(
 );
 ```
 
-> **Tip (GoRouter / nested navigators):** Pass `XrayNavigatorObserver()` to your router's `observers` list as well so route-aware ranking stays accurate across nested routes.
+> **GoRouter / Nested Navigators:** Pass `XrayNavigatorObserver()` to your router's `observers` list too so route-aware ranking stays accurate across nested routes.
 
 ---
 
-## Usage & Controls
+## 🎮 Controls & Shortcuts
 
-| Platform | Toggle X-Ray | Preview Widget | Pin / Unpin Card |
+| Platform | Toggle X-Ray | Preview Widget | Pin / Dismiss Card |
 | :--- | :--- | :--- | :--- |
-| **Web / Desktop** | Click **X-Ray** pill or `Alt + X` | Hover over any widget | Click widget (or `Escape` to close) |
+| **Web / Desktop** | Click **X-Ray** pill or press `Alt + X` | Hover over any widget | Click widget (or press `Escape` to close) |
 | **iOS / Android** | Tap **X-Ray** pill | — | Tap or long-press any widget |
 
 ---
 
-## Customization
+## ⚙️ Configuration
 
 ### `XrayOverlay`
 
@@ -130,28 +144,34 @@ MaterialApp(
 | `enableKeyboardShortcuts` | `bool` | `true` | Enable `Alt + X` toggle and `Escape` dismiss on Web/Desktop. |
 | `onInspect` | `ValueChanged<WidgetInspectionResult?>?` | `null` | Callback invoked whenever a widget is inspected. |
 
-### Programmatic Control
+<details>
+<summary><b>Programmatic Control with <code>XrayController</code></b></summary>
 
 ```dart
 final xrayController = XrayController();
 
 // Toggle from your own debug menu or dev drawer:
 xrayController.toggle();
+
+// Clear current selection:
+xrayController.clearSelection();
 ```
+
+</details>
 
 ---
 
-## Release Build Safety
+## 🛡️ Release Build Safety
 
-All inspection, hit-testing, keyboard listeners, and JSON indexing are guarded by `kDebugMode`. In `profile` and `release` builds:
+All inspection, hit-testing, keyboard listeners, and JSON indexing are guarded by `kDebugMode`:
 
 - `XrayOverlay` immediately returns `widget.child` with no `Stack`, `MouseRegion`, or `GestureDetector` overhead.
-- `XrayDioInterceptor` forwards requests/responses untouched.
+- `XrayDioInterceptor` forwards requests and responses untouched.
 - `ProvenanceRegistry` ignores writes and returns empty results.
 
 ---
 
-## Running the Example
+## 🧪 Running the Example
 
 ```bash
 cd example
@@ -161,6 +181,6 @@ flutter run -d chrome
 
 ---
 
-## License
+## 📄 License
 
 MIT — see [LICENSE](LICENSE) for details.

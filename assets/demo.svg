@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" fill="none">
+  <defs>
+    <linearGradient id="frameBg" x1="0" y1="0" x2="900" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <clipPath id="screenClip">
+      <rect x="28" y="28" width="420" height="364" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <rect width="900" height="420" rx="18" fill="url(#frameBg)" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Left: Simulated Flutter App UI -->
+  <g clip-path="url(#screenClip)">
+    <rect x="28" y="28" width="420" height="364" fill="#F8FAFC"/>
+    <!-- App Bar -->
+    <rect x="28" y="28" width="420" height="54" fill="#FFFFFF"/>
+    <line x1="28" y1="82" x2="448" y2="82" stroke="#E2E8F0"/>
+    <text x="52" y="61" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Customer Profile</text>
+
+    <!-- Profile Card -->
+    <rect x="48" y="102" width="380" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <circle cx="88" cy="144" r="22" fill="#E0F2FE"/>
+    <text x="88" y="150" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#0284C7">ER</text>
+    <text x="124" y="140" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Elena Rostova</text>
+    <text x="124" y="160" font-family="-apple-system, sans-serif" font-size="12" fill="#64748B">elena.rostova@acme.io</text>
+
+    <line x1="68" y1="184" x2="408" y2="184" stroke="#F1F5F9"/>
+
+    <text x="68" y="212" font-family="-apple-system, sans-serif" font-size="12" fill="#64748B">Lifetime Spend</text>
+    <text x="68" y="242" font-family="-apple-system, sans-serif" font-size="26" font-weight="800" fill="#0F172A">$1,249.00</text>
+
+    <rect x="330" y="216" width="68" height="24" rx="12" fill="#DCFCE7"/>
+    <text x="364" y="232" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#15803D">Active</text>
+
+    <!-- Animated X-Ray Bounding Box on $1,249.00 -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.18;0.24;0.88;1" dur="5s" repeatCount="indefinite"/>
+      <rect x="62" y="216" width="142" height="34" rx="5" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-width="2"/>
+      <rect x="62" y="196" width="84" height="18" rx="4" fill="#10B981"/>
+      <text x="104" y="208" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#06281E">Text · 142×34</text>
+    </g>
+
+    <!-- Animated Cursor / Tap Ring -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="380,350; 132,233; 132,233; 380,350" keyTimes="0;0.2;0.85;1" dur="5s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#10B981" stroke-width="2" opacity="0">
+        <animate attributeName="r" values="6;20" dur="1.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.9;0" dur="1.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="6" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+
+    <!-- Floating X-Ray Toggle Pill -->
+    <rect x="316" y="336" width="112" height="36" rx="18" fill="#10B981" stroke="#34D399" stroke-width="1.5"/>
+    <text x="372" y="359" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#06281E">X-Ray ON</text>
+  </g>
+
+  <!-- Connector Beam -->
+  <path d="M 206 233 C 310 233, 390 190, 480 190" stroke="#10B981" stroke-width="2" stroke-dasharray="6 5" opacity="0">
+    <animate attributeName="opacity" values="0;0;0.9;0.9;0" keyTimes="0;0.22;0.3;0.88;1" dur="5s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Right: Floating X-Ray Inspector Card -->
+  <g transform="translate(480, 44)">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.24;0.32;0.88;1" dur="5s" repeatCount="indefinite"/>
+    <rect x="0" y="0" width="392" height="332" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+
+    <!-- Card Header -->
+    <rect x="16" y="16" width="44" height="22" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="38" y="31" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#38BDF8">Text</text>
+    <text x="68" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#CBD5E1">customer_screen.dart:142</text>
+
+    <!-- Provenance Box -->
+    <rect x="16" y="50" width="360" height="122" rx="10" fill="#1E293B" stroke="#10B981" stroke-opacity="0.5"/>
+    <rect x="28" y="62" width="38" height="20" rx="5" fill="#10B981"/>
+    <text x="47" y="76" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#052E16">GET</text>
+
+    <rect x="72" y="62" width="34" height="20" rx="5" fill="#334155"/>
+    <text x="89" y="76" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#E2E8F0">200</text>
+
+    <rect x="112" y="62" width="44" height="20" rx="5" fill="#0F172A"/>
+    <text x="134" y="76" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#94A3B8">84ms</text>
+
+    <text x="364" y="76" text-anchor="end" font-family="-apple-system, sans-serif" font-size="10" fill="#94A3B8">14:32:09</text>
+
+    <text x="28" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#FFFFFF">https://api.acme.dev/v1/customers/42</text>
+
+    <text x="28" y="126" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#64748B">KEY</text>
+    <text x="58" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#34D399">data.customer.lifetimeSpend</text>
+
+    <text x="28" y="152" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#94A3B8">▾ Other matches (1)</text>
+
+    <!-- UI Metadata Box -->
+    <rect x="16" y="184" width="360" height="86" rx="10" fill="#1E293B" fill-opacity="0.6"/>
+    <text x="28" y="206" font-family="-apple-system, sans-serif" font-size="11" fill="#94A3B8">Value</text>
+    <text x="100" y="206" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#E2E8F0">$1,249.00</text>
+
+    <text x="28" y="228" font-family="-apple-system, sans-serif" font-size="11" fill="#94A3B8">Style</text>
+    <text x="100" y="228" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#E2E8F0">Inter · 26.0px · w800</text>
+
+    <text x="28" y="250" font-family="-apple-system, sans-serif" font-size="11" fill="#94A3B8">Color</text>
+    <rect x="100" y="240" width="11" height="11" rx="3" fill="#0F172A" stroke="#FFFFFF" stroke-opacity="0.3"/>
+    <text x="118" y="250" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#E2E8F0">#FF0F172A</text>
+
+    <!-- Copy Action Pills -->
+    <g transform="translate(16, 284)" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600">
+      <rect x="0" y="0" width="96" height="28" rx="6" fill="#065F46" stroke="#10B981"/>
+      <text x="48" y="18" text-anchor="middle" fill="#34D399">✓ Copied</text>
+
+      <rect x="104" y="0" width="94" height="28" rx="6" fill="#1E293B" stroke="#334155"/>
+      <text x="151" y="18" text-anchor="middle" fill="#E2E8F0">Copy Endpoint</text>
+
+      <rect x="206" y="0" width="80" height="28" rx="6" fill="#1E293B" stroke="#334155"/>
+      <text x="246" y="18" text-anchor="middle" fill="#E2E8F0">Copy cURL</text>
+
+      <rect x="294" y="0" width="82" height="28" rx="6" fill="#1E293B" stroke="#334155"/>
+      <text x="335" y="18" text-anchor="middle" fill="#E2E8F0">Copy Source</text>
+    </g>
+  </g>
+</svg>
