@@ -5,7 +5,7 @@
   "packages": [
     {
       "name": "ui_xray",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "dependencies": [
         "dio",
         "flutter"
@@ -35,7 +35,7 @@
     },
     {
       "name": "flutter_lints",
-      "version": "3.0.2",
+      "version": "6.0.0",
       "dependencies": [
         "lints"
       ]
@@ -151,7 +151,7 @@
     },
     {
       "name": "lints",
-      "version": "3.0.0",
+      "version": "6.1.0",
       "dependencies": []
     },
     {

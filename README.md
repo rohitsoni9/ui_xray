@@ -65,7 +65,7 @@ Hover on **Web / Desktop** or tap on **Mobile** to trace any rendered `Text`, `I
 
 ```yaml
 dependencies:
-  ui_xray: ^0.1.0
+  ui_xray: ^1.0.0
   dio: ^5.0.0 # Optional if you use XrayDioInterceptor
 ```
 
@@ -183,4 +183,4 @@ flutter run -d chrome
 
 ## 📄 License
 
-MIT — see [LICENSE](LICENSE) for details.
+MIT — see [LICENSE](https://github.com/rohitsoni9/ui_xray/blob/main/LICENSE) for details.

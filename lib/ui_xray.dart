@@ -1,4 +1,5 @@
-library ui_xray;
+/// Zero-touch runtime UI and backend API provenance inspector for Flutter.
+library;
 
 export 'src/core/provenance_registry.dart';
 export 'src/core/xray_controller.dart';
