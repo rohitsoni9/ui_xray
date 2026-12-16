@@ -1,0 +1,26 @@
+name: ui_xray
+description: Zero-touch runtime UI and backend API provenance inspector for Flutter Web and mobile.
+version: 0.1.0
+homepage: https://github.com/example/ui_xray
+repository: https://github.com/example/ui_xray
+issue_tracker: https://github.com/example/ui_xray/issues
+topics:
+  - devtools
+  - inspector
+  - network
+  - debugging
+  - ui
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0'
+
+dependencies:
+  dio: ^5.0.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^3.0.0
+  flutter_test:
+    sdk: flutter

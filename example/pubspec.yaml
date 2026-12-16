@@ -1,0 +1,22 @@
+name: ui_xray_example
+description: Example Flutter Web and mobile app demonstrating zero-touch ui_xray inspection.
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0'
+
+dependencies:
+  dio: ^5.0.0
+  flutter:
+    sdk: flutter
+  ui_xray:
+    path: ../
+
+dev_dependencies:
+  flutter_lints: ^3.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

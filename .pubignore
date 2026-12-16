@@ -1,0 +1,4 @@
+build/
+example/build/
+.dart_tool/
+example/.dart_tool/
