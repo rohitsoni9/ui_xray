@@ -11,7 +11,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Opt-In Release & Profile Mode (`allowInRelease`)**: Added `allowInRelease` (default `false`) to `XrayOverlay`, `XrayController`, `XrayDioInterceptor`, `XrayNavigatorObserver`, `XrayWidgetInspector`, and `ProvenanceRegistry`, plus a `RenderBox` fallback inspector when `debugCreator` is stripped in release AOT builds.
 
 ### Fixed
-- **Scrolling in X-Ray Mode**: Removed `AbsorbPointer` blocking and switched tap inspection to `onTapUp` with `ScrollNotification` handling so touch drags and mouse-wheel scrolling work normally while X-Ray is active.
 - **Flutter 3.47+ Compatibility (160/160 pub points)**: Replaced `package:flutter/material.dart` imports in all library widgets with `package:flutter/widgets.dart`, removing all `deprecated_member_use` analyzer infos and making `ui_xray` compatible with `MaterialApp`, `CupertinoApp`, and `WidgetsApp`.
 
 ## [1.0.1] - 2026-12-17

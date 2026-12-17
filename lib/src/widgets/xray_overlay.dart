@@ -187,26 +187,18 @@ class _XrayOverlayState extends State<XrayOverlay> {
                   MouseRegion(
                     opaque: false,
                     onHover: active ? _onHover : null,
-                    child: NotificationListener<ScrollNotification>(
-                      onNotification: (ScrollNotification notification) {
-                        if (active &&
-                            notification is ScrollStartNotification &&
-                            _controller.selectedResult != null &&
-                            !_controller.isPinned) {
-                          _controller.clearSelection();
-                        }
-                        return false;
-                      },
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.translucent,
-                        onTapUp: active
-                            ? (TapUpDetails details) =>
-                                _inspectAt(details.globalPosition, pin: true)
-                            : null,
-                        onLongPressStart: active
-                            ? (LongPressStartDetails details) =>
-                                _inspectAt(details.globalPosition, pin: true)
-                            : null,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.translucent,
+                      onTapDown: active
+                          ? (TapDownDetails details) =>
+                              _inspectAt(details.globalPosition, pin: true)
+                          : null,
+                      onLongPressStart: active
+                          ? (LongPressStartDetails details) =>
+                              _inspectAt(details.globalPosition, pin: true)
+                          : null,
+                      child: AbsorbPointer(
+                        absorbing: active,
                         child: KeyedSubtree(
                           key: _childKey,
                           child: widget.child,
