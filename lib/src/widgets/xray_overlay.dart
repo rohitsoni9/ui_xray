@@ -70,6 +70,9 @@ class _XrayOverlayState extends State<XrayOverlay> {
     _ownsController = widget.controller == null;
     _controller = widget.controller ??
         XrayController(allowInRelease: widget.allowInRelease);
+    if (widget.allowInRelease) {
+      (widget.registry ?? ProvenanceRegistry.instance).allowInRelease = true;
+    }
     _inspector = XrayWidgetInspector(
       registry: widget.registry,
       allowInRelease: widget.allowInRelease,
@@ -92,6 +95,9 @@ class _XrayOverlayState extends State<XrayOverlay> {
     }
     if (widget.registry != oldWidget.registry ||
         widget.allowInRelease != oldWidget.allowInRelease) {
+      if (widget.allowInRelease) {
+        (widget.registry ?? ProvenanceRegistry.instance).allowInRelease = true;
+      }
       _inspector = XrayWidgetInspector(
         registry: widget.registry,
         allowInRelease: widget.allowInRelease,

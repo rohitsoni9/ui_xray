@@ -169,6 +169,14 @@ void main() {
       expect(releaseController.allowInRelease, isTrue);
       releaseController.toggle();
       expect(releaseController.isActive, isTrue);
+
+      final ProvenanceRegistry propagatedRegistry = ProvenanceRegistry();
+      expect(propagatedRegistry.allowInRelease, isFalse);
+      XrayDioInterceptor(
+        registry: propagatedRegistry,
+        allowInRelease: true,
+      );
+      expect(propagatedRegistry.allowInRelease, isTrue);
     });
   });
 }

@@ -65,7 +65,7 @@ Hover on **Web / Desktop** or tap on **Mobile** to trace any rendered `Text`, `I
 
 ```yaml
 dependencies:
-  ui_xray: ^1.0.2
+  ui_xray: ^1.0.3
   dio: ^5.0.0 # Optional if you use XrayDioInterceptor
 ```
 

@@ -12,7 +12,11 @@ class XrayDioInterceptor extends Interceptor {
     ProvenanceRegistry? registry,
     this.enabled = true,
     this.allowInRelease = false,
-  }) : _registry = registry ?? ProvenanceRegistry.instance;
+  }) : _registry = registry ?? ProvenanceRegistry.instance {
+    if (allowInRelease) {
+      _registry.allowInRelease = true;
+    }
+  }
 
   final ProvenanceRegistry _registry;
   final bool enabled;
