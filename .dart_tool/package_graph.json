@@ -5,7 +5,7 @@
   "packages": [
     {
       "name": "ui_xray",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "dependencies": [
         "dio",
         "flutter"

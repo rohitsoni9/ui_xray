@@ -5,13 +5,10 @@ All notable changes to `ui_xray` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.1] - 2026-12-17
+## [1.0.2] - 2026-12-17
 
-### Added
-- **Opt-In Release & Profile Mode (`allowInRelease`)**: Added `allowInRelease` (default `false`) to `XrayOverlay`, `XrayController`, `XrayDioInterceptor`, `XrayNavigatorObserver`, `XrayWidgetInspector`, and `ProvenanceRegistry`, plus a `RenderBox` fallback inspector when `debugCreator` is stripped in release AOT builds.
-
-### Fixed
-- **Flutter 3.47+ Compatibility (160/160 pub points)**: Replaced `package:flutter/material.dart` imports in all library widgets with `package:flutter/widgets.dart`, removing all `deprecated_member_use` analyzer infos and making `ui_xray` compatible with `MaterialApp`, `CupertinoApp`, and `WidgetsApp`.
+### Changed
+- Restored `AbsorbPointer` and `onTapDown` pointer handling in `XrayOverlay` when X-Ray mode is active so underlying app taps remain blocked while inspecting.
 
 ## [1.0.1] - 2026-12-17
 
