@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Draws a live highlight bounding box around the inspected widget.
 class XrayBoundingBox extends StatelessWidget {

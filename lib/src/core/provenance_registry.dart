@@ -10,12 +10,18 @@ import 'xray_models.dart';
 class ProvenanceRegistry {
   ProvenanceRegistry({
     this.maxEntries = 1500,
+    this.allowInRelease = false,
     bool forceEnableForTesting = false,
   }) : _forceEnableForTesting = forceEnableForTesting;
 
   static final ProvenanceRegistry instance = ProvenanceRegistry();
 
   final int maxEntries;
+
+  /// Allows provenance indexing and lookups in profile and release builds.
+  ///
+  /// Defaults to `false` for security and zero production overhead.
+  bool allowInRelease;
   final bool _forceEnableForTesting;
 
   final ListQueue<ProvenanceEntry> _entries = ListQueue<ProvenanceEntry>();
@@ -25,7 +31,7 @@ class ProvenanceRegistry {
   String _currentRoute = '/';
   int _sequenceCounter = 0;
 
-  bool get _isEnabled => kDebugMode || _forceEnableForTesting;
+  bool get _isEnabled => kDebugMode || allowInRelease || _forceEnableForTesting;
 
   String get currentRoute => _currentRoute;
 

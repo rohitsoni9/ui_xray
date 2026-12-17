@@ -65,7 +65,7 @@ Hover on **Web / Desktop** or tap on **Mobile** to trace any rendered `Text`, `I
 
 ```yaml
 dependencies:
-  ui_xray: ^1.0.0
+  ui_xray: ^1.0.1
   dio: ^5.0.0 # Optional if you use XrayDioInterceptor
 ```
 
@@ -142,6 +142,7 @@ MaterialApp(
 | `showToggleButton` | `bool` | `true` | Show or hide the floating **X-Ray** pill button. |
 | `toggleAlignment` | `Alignment` | `Alignment.bottomRight` | Position of the floating toggle button. |
 | `enableKeyboardShortcuts` | `bool` | `true` | Enable `Alt + X` toggle and `Escape` dismiss on Web/Desktop. |
+| `allowInRelease` | `bool` | `false` | Opt-in to run in profile/release builds (e.g. QA/staging). |
 | `onInspect` | `ValueChanged<WidgetInspectionResult?>?` | `null` | Callback invoked whenever a widget is inspected. |
 
 <details>
@@ -161,13 +162,40 @@ xrayController.clearSelection();
 
 ---
 
-## 🛡️ Release Build Safety
+## 🛡️ Release Build Safety (and QA Opt-In)
 
-All inspection, hit-testing, keyboard listeners, and JSON indexing are guarded by `kDebugMode`:
+By default, all inspection, hit-testing, keyboard listeners, and JSON indexing are guarded by `kDebugMode`:
 
 - `XrayOverlay` immediately returns `widget.child` with no `Stack`, `MouseRegion`, or `GestureDetector` overhead.
 - `XrayDioInterceptor` forwards requests and responses untouched.
 - `ProvenanceRegistry` ignores writes and returns empty results.
+
+<details>
+<summary><b>Enabling <code>ui_xray</code> in Staging / QA Release Builds</b></summary>
+
+Pass `allowInRelease: true` when you explicitly want testers to inspect a release or profile build (note: Dart `file:line` source locations are stripped by Flutter's release AOT compiler):
+
+```dart
+final xrayRegistry = ProvenanceRegistry(allowInRelease: true);
+
+final dio = Dio()
+  ..interceptors.add(
+    XrayDioInterceptor(registry: xrayRegistry, allowInRelease: true),
+  );
+
+MaterialApp(
+  navigatorObservers: [
+    XrayNavigatorObserver(registry: xrayRegistry, allowInRelease: true),
+  ],
+  builder: (context, child) => XrayOverlay(
+    registry: xrayRegistry,
+    allowInRelease: true,
+    child: child ?? const SizedBox.shrink(),
+  ),
+);
+```
+
+</details>
 
 ---
 

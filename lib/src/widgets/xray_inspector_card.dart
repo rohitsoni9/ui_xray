@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
 import '../core/xray_models.dart';
 
@@ -94,42 +94,39 @@ class _XrayInspectorCardState extends State<XrayInspectorCard> {
       left: left,
       top: top,
       width: maxCardWidth,
-      child: Material(
-        color: Colors.transparent,
-        child: Container(
-          constraints: BoxConstraints(maxHeight: maxCardHeight),
-          decoration: BoxDecoration(
-            color: const Color(0xFF0F172A).withValues(alpha: 0.96),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: const Color(0xFF334155),
-              width: 1,
-            ),
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.42),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
-              ),
-            ],
+      child: Container(
+        constraints: BoxConstraints(maxHeight: maxCardHeight),
+        decoration: BoxDecoration(
+          color: const Color(0xFF0F172A).withValues(alpha: 0.96),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: const Color(0xFF334155),
+            width: 1,
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  _buildHeader(result),
-                  const SizedBox(height: 10),
-                  _buildProvenanceSection(result, primaryMatch),
-                  const SizedBox(height: 10),
-                  _buildUiMetadataSection(result),
-                  const SizedBox(height: 10),
-                  _buildCopyActions(result, primaryMatch),
-                ],
-              ),
+          boxShadow: <BoxShadow>[
+            BoxShadow(
+              color: const Color(0xFF000000).withValues(alpha: 0.42),
+              blurRadius: 24,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(14),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                _buildHeader(result),
+                const SizedBox(height: 10),
+                _buildProvenanceSection(result, primaryMatch),
+                const SizedBox(height: 10),
+                _buildUiMetadataSection(result),
+                const SizedBox(height: 10),
+                _buildCopyActions(result, primaryMatch),
+              ],
             ),
           ),
         ),
@@ -189,14 +186,22 @@ class _XrayInspectorCardState extends State<XrayInspectorCard> {
             ],
           ),
         ),
-        GestureDetector(
-          onTap: widget.onClose,
-          child: const Padding(
-            padding: EdgeInsets.all(2),
-            child: Icon(
-              Icons.close,
-              size: 16,
-              color: Color(0xFF94A3B8),
+        MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            onTap: widget.onClose,
+            child: const Padding(
+              padding: EdgeInsets.all(2),
+              child: Text(
+                '✕',
+                style: TextStyle(
+                  color: Color(0xFF94A3B8),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  height: 1,
+                  decoration: TextDecoration.none,
+                ),
+              ),
             ),
           ),
         ),
@@ -291,7 +296,7 @@ class _XrayInspectorCardState extends State<XrayInspectorCard> {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: Colors.white,
+              color: Color(0xFFFFFFFF),
               fontSize: 11,
               fontFamily: 'monospace',
               decoration: TextDecoration.none,
@@ -340,32 +345,36 @@ class _XrayInspectorCardState extends State<XrayInspectorCard> {
           ],
           if (result.provenanceMatches.length > 1) ...<Widget>[
             const SizedBox(height: 8),
-            GestureDetector(
-              onTap: () {
-                setState(() {
-                  _showOtherMatches = !_showOtherMatches;
-                });
-              },
-              child: Row(
-                children: <Widget>[
-                  Icon(
-                    _showOtherMatches
-                        ? Icons.keyboard_arrow_up
-                        : Icons.keyboard_arrow_down,
-                    size: 14,
-                    color: const Color(0xFF94A3B8),
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    'Other matches (${result.provenanceMatches.length - 1})',
-                    style: const TextStyle(
-                      color: Color(0xFF94A3B8),
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w600,
-                      decoration: TextDecoration.none,
+            MouseRegion(
+              cursor: SystemMouseCursors.click,
+              child: GestureDetector(
+                onTap: () {
+                  setState(() {
+                    _showOtherMatches = !_showOtherMatches;
+                  });
+                },
+                child: Row(
+                  children: <Widget>[
+                    Text(
+                      _showOtherMatches ? '▴' : '▾',
+                      style: const TextStyle(
+                        color: Color(0xFF94A3B8),
+                        fontSize: 11,
+                        decoration: TextDecoration.none,
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 4),
+                    Text(
+                      'Other matches (${result.provenanceMatches.length - 1})',
+                      style: const TextStyle(
+                        color: Color(0xFF94A3B8),
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w600,
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             if (_showOtherMatches) ...<Widget>[
@@ -491,40 +500,49 @@ class _XrayInspectorCardState extends State<XrayInspectorCard> {
 
   Widget _copyButton({required String label, required String value}) {
     final bool isCopied = _copiedLabel == label;
-    return InkWell(
-      onTap: () => _copyToClipboard(label, value),
-      borderRadius: BorderRadius.circular(6),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-        decoration: BoxDecoration(
-          color: isCopied ? const Color(0xFF065F46) : const Color(0xFF1E293B),
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(
-            color: isCopied ? const Color(0xFF10B981) : const Color(0xFF334155),
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Icon(
-              isCopied ? Icons.check : Icons.copy_rounded,
-              size: 12,
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: () => _copyToClipboard(label, value),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+          decoration: BoxDecoration(
+            color: isCopied ? const Color(0xFF065F46) : const Color(0xFF1E293B),
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(
               color:
-                  isCopied ? const Color(0xFF34D399) : const Color(0xFFCBD5E1),
+                  isCopied ? const Color(0xFF10B981) : const Color(0xFF334155),
             ),
-            const SizedBox(width: 4),
-            Text(
-              isCopied ? 'Copied' : label,
-              style: TextStyle(
-                color: isCopied
-                    ? const Color(0xFF34D399)
-                    : const Color(0xFFE2E8F0),
-                fontSize: 10.5,
-                fontWeight: FontWeight.w600,
-                decoration: TextDecoration.none,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                isCopied ? '✓' : '⎘',
+                style: TextStyle(
+                  color: isCopied
+                      ? const Color(0xFF34D399)
+                      : const Color(0xFFCBD5E1),
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  height: 1,
+                  decoration: TextDecoration.none,
+                ),
               ),
-            ),
-          ],
+              const SizedBox(width: 4),
+              Text(
+                isCopied ? 'Copied' : label,
+                style: TextStyle(
+                  color: isCopied
+                      ? const Color(0xFF34D399)
+                      : const Color(0xFFE2E8F0),
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w600,
+                  decoration: TextDecoration.none,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -590,7 +608,7 @@ class _XrayInspectorCardState extends State<XrayInspectorCard> {
             decoration: BoxDecoration(
               color: color,
               borderRadius: BorderRadius.circular(3),
-              border: Border.all(color: Colors.white24),
+              border: Border.all(color: const Color(0x3DFFFFFF)),
             ),
           ),
           Text(

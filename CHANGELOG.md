@@ -5,6 +5,23 @@ All notable changes to `ui_xray` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-17
+
+### Added
+- **Opt-In Release & Profile Mode (`allowInRelease`)**: Added `allowInRelease` (default `false`) to `XrayOverlay`, `XrayController`, `XrayDioInterceptor`, `XrayNavigatorObserver`, `XrayWidgetInspector`, and `ProvenanceRegistry`, plus a `RenderBox` fallback inspector when `debugCreator` is stripped in release AOT builds.
+
+### Fixed
+- **Scrolling in X-Ray Mode**: Removed `AbsorbPointer` blocking and switched tap inspection to `onTapUp` with `ScrollNotification` handling so touch drags and mouse-wheel scrolling work normally while X-Ray is active.
+- **Flutter 3.47+ Compatibility (160/160 pub points)**: Replaced `package:flutter/material.dart` imports in all library widgets with `package:flutter/widgets.dart`, removing all `deprecated_member_use` analyzer infos and making `ui_xray` compatible with `MaterialApp`, `CupertinoApp`, and `WidgetsApp`.
+
+## [1.0.1] - 2026-12-17
+
+### Added
+- **Opt-In Release & Profile Mode (`allowInRelease`)**: Added `allowInRelease` (default `false`) to `XrayOverlay`, `XrayController`, `XrayDioInterceptor`, `XrayNavigatorObserver`, `XrayWidgetInspector`, and `ProvenanceRegistry`, plus a `RenderBox` fallback inspector when `debugCreator` is stripped in release AOT builds.
+
+### Fixed
+- **Flutter 3.47+ Compatibility (160/160 pub points)**: Replaced `package:flutter/material.dart` imports in all library widgets with `package:flutter/widgets.dart`, removing all `deprecated_member_use` analyzer infos and making `ui_xray` compatible with `MaterialApp`, `CupertinoApp`, and `WidgetsApp`.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
@@ -22,4 +39,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - One-click clipboard actions: **Copy Key Path**, **Copy Endpoint**, **Copy cURL**, **Copy Source**, and **Copy Value**.
   - Keyboard shortcuts (`Alt + X` to toggle, `Escape` to clear/exit) and `onInspect` callback.
   - Programmatic control via `XrayController`.
-- **Release-Mode Safety**: All overlay, interceptor, and registry operations short-circuit when `!kDebugMode`.
+- **Release-Mode Safety & Opt-In**: All overlay, interceptor, and registry operations short-circuit when `!kDebugMode` by default, with an explicit `allowInRelease: true` opt-in (including `RenderBox` fallback inspection) for staging/QA release builds.

@@ -7,16 +7,21 @@ import '../core/xray_models.dart';
 
 /// Performs hit-testing and debug metadata extraction on the widget tree.
 class XrayWidgetInspector {
-  XrayWidgetInspector({ProvenanceRegistry? registry})
-      : _registry = registry ?? ProvenanceRegistry.instance;
+  XrayWidgetInspector({
+    ProvenanceRegistry? registry,
+    this.allowInRelease = false,
+  }) : _registry = registry ?? ProvenanceRegistry.instance;
 
   final ProvenanceRegistry _registry;
+
+  /// Allows hit-testing and RenderBox inspection in profile and release builds.
+  final bool allowInRelease;
 
   WidgetInspectionResult? inspectAt({
     required GlobalKey rootKey,
     required Offset globalPosition,
   }) {
-    if (!kDebugMode) {
+    if (!kDebugMode && !allowInRelease) {
       return null;
     }
 
@@ -45,11 +50,9 @@ class XrayWidgetInspector {
         continue;
       }
       final Object? creator = target.debugCreator;
-      if (creator is! DebugCreator) {
-        continue;
-      }
-      final _InspectedTarget? candidate =
-          _resolveTarget(creator.element, target);
+      final _InspectedTarget? candidate = creator is DebugCreator
+          ? _resolveTarget(creator.element, target)
+          : (allowInRelease ? _resolveRenderBoxFallback(target) : null);
       if (candidate != null) {
         if (candidate.isSpecialized) {
           bestTarget = candidate;
@@ -63,8 +66,9 @@ class XrayWidgetInspector {
       return null;
     }
 
-    final _SourceLocation? sourceLocation =
-        _extractSourceLocation(bestTarget.element);
+    final _SourceLocation? sourceLocation = bestTarget.element != null
+        ? _extractSourceLocation(bestTarget.element!)
+        : null;
     final String? lookupQuery =
         bestTarget.displayValue ?? bestTarget.imageSource;
     final List<ProvenanceMatch> matches = lookupQuery != null
@@ -160,6 +164,34 @@ class XrayWidgetInspector {
     );
   }
 
+  _InspectedTarget _resolveRenderBoxFallback(RenderBox renderBox) {
+    final Rect globalRect = _globalRectFor(renderBox);
+    if (renderBox is RenderParagraph) {
+      return _InspectedTarget(
+        element: null,
+        boundingBox: globalRect,
+        widgetType: 'Text',
+        displayValue: renderBox.text.toPlainText(),
+        textStyle: renderBox.text.style,
+        isSpecialized: true,
+      );
+    }
+    if (renderBox is RenderImage) {
+      return _InspectedTarget(
+        element: null,
+        boundingBox: globalRect,
+        widgetType: 'Image',
+        isSpecialized: true,
+      );
+    }
+    return _InspectedTarget(
+      element: null,
+      boundingBox: globalRect,
+      widgetType: renderBox.runtimeType.toString(),
+      isSpecialized: false,
+    );
+  }
+
   Rect _globalRectFor(RenderBox renderBox) {
     final Matrix4 transform = renderBox.getTransformTo(null);
     return MatrixUtils.transformRect(transform, Offset.zero & renderBox.size);
@@ -242,7 +274,7 @@ class _InspectedTarget {
     this.imageSource,
   });
 
-  final Element element;
+  final Element? element;
   final Rect boundingBox;
   final String widgetType;
   final bool isSpecialized;

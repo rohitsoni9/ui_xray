@@ -9,10 +9,14 @@ class XrayNavigatorObserver extends NavigatorObserver {
   XrayNavigatorObserver({
     ProvenanceRegistry? registry,
     this.enabled = true,
+    this.allowInRelease = false,
   }) : _registry = registry ?? ProvenanceRegistry.instance;
 
   final ProvenanceRegistry _registry;
   final bool enabled;
+
+  /// Allows route tracking in profile and release builds.
+  final bool allowInRelease;
 
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
@@ -39,7 +43,7 @@ class XrayNavigatorObserver extends NavigatorObserver {
   }
 
   void _updateRoute(Route<dynamic>? route) {
-    if (!kDebugMode || !enabled) {
+    if ((!kDebugMode && !allowInRelease) || !enabled) {
       return;
     }
     final String? name = route?.settings.name;

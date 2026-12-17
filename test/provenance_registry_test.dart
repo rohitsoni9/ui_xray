@@ -148,5 +148,27 @@ void main() {
       expect(matches.first.entry.durationMs, 142);
       expect(matches.first.entry.jsonPath, 'user.handle');
     });
+
+    test('allowInRelease enables ProvenanceRegistry and XrayController', () {
+      final ProvenanceRegistry releaseRegistry = ProvenanceRegistry(
+        allowInRelease: true,
+      );
+      releaseRegistry.recordResponse(
+        method: 'GET',
+        baseUrl: 'https://api.acme.dev',
+        path: '/v1/ping',
+        fullUrl: 'https://api.acme.dev/v1/ping',
+        statusCode: 200,
+        data: <String, dynamic>{'status': 'ok'},
+      );
+      expect(releaseRegistry.lookup('ok'), hasLength(1));
+
+      final XrayController releaseController = XrayController(
+        allowInRelease: true,
+      );
+      expect(releaseController.allowInRelease, isTrue);
+      releaseController.toggle();
+      expect(releaseController.isActive, isTrue);
+    });
   });
 }

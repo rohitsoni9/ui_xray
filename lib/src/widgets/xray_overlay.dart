@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
 import '../core/provenance_registry.dart';
 import '../core/xray_controller.dart';
@@ -22,6 +22,7 @@ class XrayOverlay extends StatefulWidget {
     this.showToggleButton = true,
     this.toggleAlignment = Alignment.bottomRight,
     this.enableKeyboardShortcuts = true,
+    this.allowInRelease = false,
     this.onInspect,
   });
 
@@ -35,6 +36,14 @@ class XrayOverlay extends StatefulWidget {
   /// Enables `Alt + X` to toggle X-Ray mode and `Escape` to clear/exit on
   /// Web and Desktop in debug builds.
   final bool enableKeyboardShortcuts;
+
+  /// Allows the X-Ray overlay to run in profile and release builds (for
+  /// internal QA or staging apps).
+  ///
+  /// Defaults to `false` so production builds incur zero overhead. Note that
+  /// Dart `file:line` source locations are stripped by Flutter in release AOT
+  /// builds.
+  final bool allowInRelease;
 
   /// Optional callback invoked whenever a widget is inspected.
   final ValueChanged<WidgetInspectionResult?>? onInspect;
@@ -52,27 +61,41 @@ class _XrayOverlayState extends State<XrayOverlay> {
 
   bool _keyboardHandlerRegistered = false;
 
+  bool get _isEnabled =>
+      widget.enabled && (kDebugMode || widget.allowInRelease);
+
   @override
   void initState() {
     super.initState();
     _ownsController = widget.controller == null;
-    _controller = widget.controller ?? XrayController();
-    _inspector = XrayWidgetInspector(registry: widget.registry);
+    _controller = widget.controller ??
+        XrayController(allowInRelease: widget.allowInRelease);
+    _inspector = XrayWidgetInspector(
+      registry: widget.registry,
+      allowInRelease: widget.allowInRelease,
+    );
     _syncKeyboardHandler();
   }
 
   @override
   void didUpdateWidget(covariant XrayOverlay oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.controller != oldWidget.controller) {
+    if (widget.controller != oldWidget.controller ||
+        (widget.controller == null &&
+            widget.allowInRelease != oldWidget.allowInRelease)) {
       if (_ownsController) {
         _controller.dispose();
       }
       _ownsController = widget.controller == null;
-      _controller = widget.controller ?? XrayController();
+      _controller = widget.controller ??
+          XrayController(allowInRelease: widget.allowInRelease);
     }
-    if (widget.registry != oldWidget.registry) {
-      _inspector = XrayWidgetInspector(registry: widget.registry);
+    if (widget.registry != oldWidget.registry ||
+        widget.allowInRelease != oldWidget.allowInRelease) {
+      _inspector = XrayWidgetInspector(
+        registry: widget.registry,
+        allowInRelease: widget.allowInRelease,
+      );
     }
     _syncKeyboardHandler();
   }
@@ -90,8 +113,7 @@ class _XrayOverlayState extends State<XrayOverlay> {
   }
 
   void _syncKeyboardHandler() {
-    final bool shouldListen =
-        kDebugMode && widget.enabled && widget.enableKeyboardShortcuts;
+    final bool shouldListen = _isEnabled && widget.enableKeyboardShortcuts;
     if (shouldListen && !_keyboardHandlerRegistered) {
       HardwareKeyboard.instance.addHandler(_handleKeyEvent);
       _keyboardHandlerRegistered = true;
@@ -144,7 +166,7 @@ class _XrayOverlayState extends State<XrayOverlay> {
 
   @override
   Widget build(BuildContext context) {
-    if (!kDebugMode || !widget.enabled) {
+    if (!_isEnabled) {
       return widget.child;
     }
 
@@ -165,18 +187,26 @@ class _XrayOverlayState extends State<XrayOverlay> {
                   MouseRegion(
                     opaque: false,
                     onHover: active ? _onHover : null,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.translucent,
-                      onTapDown: active
-                          ? (TapDownDetails details) =>
-                              _inspectAt(details.globalPosition, pin: true)
-                          : null,
-                      onLongPressStart: active
-                          ? (LongPressStartDetails details) =>
-                              _inspectAt(details.globalPosition, pin: true)
-                          : null,
-                      child: AbsorbPointer(
-                        absorbing: active,
+                    child: NotificationListener<ScrollNotification>(
+                      onNotification: (ScrollNotification notification) {
+                        if (active &&
+                            notification is ScrollStartNotification &&
+                            _controller.selectedResult != null &&
+                            !_controller.isPinned) {
+                          _controller.clearSelection();
+                        }
+                        return false;
+                      },
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.translucent,
+                        onTapUp: active
+                            ? (TapUpDetails details) =>
+                                _inspectAt(details.globalPosition, pin: true)
+                            : null,
+                        onLongPressStart: active
+                            ? (LongPressStartDetails details) =>
+                                _inspectAt(details.globalPosition, pin: true)
+                            : null,
                         child: KeyedSubtree(
                           key: _childKey,
                           child: widget.child,

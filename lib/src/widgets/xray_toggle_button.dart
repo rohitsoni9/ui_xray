@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Floating runtime toggle button for [XrayOverlay].
 class XrayToggleButton extends StatelessWidget {
@@ -13,11 +13,10 @@ class XrayToggleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
         onTap: onToggle,
-        borderRadius: BorderRadius.circular(24),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -33,7 +32,7 @@ class XrayToggleButton extends StatelessWidget {
             ),
             boxShadow: <BoxShadow>[
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.28),
+                color: const Color(0xFF000000).withValues(alpha: 0.28),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
@@ -42,16 +41,23 @@ class XrayToggleButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Icon(
-                isActive ? Icons.biotech : Icons.biotech_outlined,
-                size: 16,
-                color: isActive ? const Color(0xFF06281E) : Colors.white,
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: isActive
+                      ? const Color(0xFF06281E)
+                      : const Color(0xFF38BDF8),
+                ),
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: 7),
               Text(
                 isActive ? 'X-Ray ON' : 'X-Ray',
                 style: TextStyle(
-                  color: isActive ? const Color(0xFF06281E) : Colors.white,
+                  color: isActive
+                      ? const Color(0xFF06281E)
+                      : const Color(0xFFFFFFFF),
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.2,

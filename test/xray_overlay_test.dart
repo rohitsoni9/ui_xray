@@ -82,10 +82,7 @@ void main() {
 
       expect(find.text('X-Ray ON'), findsOneWidget);
 
-      await tester.tap(
-        find.text('Elena Rostova'),
-        warnIfMissed: false,
-      );
+      await tester.tap(find.text('Elena Rostova'));
       await tester.pump();
 
       expect(inspected, isNotNull);
@@ -96,6 +93,37 @@ void main() {
       expect(find.text('Copy Key Path'), findsOneWidget);
       expect(find.text('Copy cURL'), findsOneWidget);
       expect(find.text('Other matches (1)'), findsOneWidget);
+    });
+
+    testWidgets('allows scrolling ListView while X-Ray mode is active',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: XrayOverlay(
+            child: Scaffold(
+              body: ListView.builder(
+                itemCount: 40,
+                itemBuilder: (BuildContext context, int index) {
+                  return SizedBox(
+                    height: 60,
+                    child: Text('Row $index'),
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('X-Ray'));
+      await tester.pump();
+      expect(find.text('X-Ray ON'), findsOneWidget);
+
+      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Row 0'), findsNothing);
+      expect(find.text('Row 10'), findsOneWidget);
     });
   });
 }

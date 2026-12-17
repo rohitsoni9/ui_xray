@@ -11,19 +11,25 @@ class XrayDioInterceptor extends Interceptor {
   XrayDioInterceptor({
     ProvenanceRegistry? registry,
     this.enabled = true,
+    this.allowInRelease = false,
   }) : _registry = registry ?? ProvenanceRegistry.instance;
 
   final ProvenanceRegistry _registry;
   final bool enabled;
 
+  /// Allows indexing Dio responses in profile and release builds.
+  final bool allowInRelease;
+
   static const String _startTimeExtraKey = '_ui_xray_start_time_ms';
+
+  bool get _isEnabled => enabled && (kDebugMode || allowInRelease);
 
   @override
   void onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) {
-    if (kDebugMode && enabled) {
+    if (_isEnabled) {
       options.extra[_startTimeExtraKey] = DateTime.now().millisecondsSinceEpoch;
     }
     super.onRequest(options, handler);
@@ -34,7 +40,7 @@ class XrayDioInterceptor extends Interceptor {
     Response<dynamic> response,
     ResponseInterceptorHandler handler,
   ) {
-    if (kDebugMode && enabled) {
+    if (_isEnabled) {
       final dynamic payload = _extractJsonPayload(response.data);
       if (payload != null) {
         final RequestOptions request = response.requestOptions;

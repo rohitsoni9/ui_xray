@@ -4,18 +4,25 @@ import 'xray_models.dart';
 
 /// Controls the runtime state of [XrayOverlay].
 class XrayController extends ChangeNotifier {
-  XrayController({bool initialActive = false}) : _isActive = initialActive;
+  XrayController({
+    bool initialActive = false,
+    this.allowInRelease = false,
+  }) : _isActive = initialActive;
+
+  /// Allows controlling [XrayOverlay] in profile and release builds.
+  final bool allowInRelease;
 
   bool _isActive;
   WidgetInspectionResult? _selectedResult;
   bool _isPinned = false;
 
+  bool get _isEnabled => kDebugMode || allowInRelease;
   bool get isActive => _isActive;
   WidgetInspectionResult? get selectedResult => _selectedResult;
   bool get isPinned => _isPinned;
 
   void toggle() {
-    if (!kDebugMode) {
+    if (!_isEnabled) {
       return;
     }
     _isActive = !_isActive;
@@ -27,7 +34,7 @@ class XrayController extends ChangeNotifier {
   }
 
   void setActive(bool value) {
-    if (!kDebugMode || _isActive == value) {
+    if (!_isEnabled || _isActive == value) {
       return;
     }
     _isActive = value;
@@ -39,7 +46,7 @@ class XrayController extends ChangeNotifier {
   }
 
   void select(WidgetInspectionResult? result, {bool pinned = false}) {
-    if (!kDebugMode) {
+    if (!_isEnabled) {
       return;
     }
     _selectedResult = result;
